@@ -19,6 +19,6 @@
 
 ## קישורים
 - אתר רשמי: https://shablonishay.github.io/HaMishkan/
-- גלריה (38 תמונות): https://shablonishay.github.io/HaMishkan/#gallery
+- גלריה (34 תמונות): https://shablonishay.github.io/HaMishkan/#gallery
 - מיקום ושאלות נפוצות: https://shablonishay.github.io/HaMishkan/#info
 - פייסבוק: https://www.facebook.com/profile.php?id=61553802238665
