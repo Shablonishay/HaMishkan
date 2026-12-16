@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://shablonishay.github.io/HaMishkan/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -144,6 +144,26 @@
     <image:image>
       <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/33.webp</image:loc>
       <image:title>אחוזת המשכן – גן שעשועים סמוך</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/34.webp</image:loc>
+      <image:title>אחוזת המשכן – הסלון עם חלונות אל הנוף</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/35.webp</image:loc>
+      <image:title>אחוזת המשכן – מפינת האוכל אל הסלון</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/36.webp</image:loc>
+      <image:title>אחוזת המשכן – הסלון, הטלוויזיה ופינת האוכל</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/37.webp</image:loc>
+      <image:title>אחוזת המשכן – המטבח והתקרה הגבוהה</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/38.webp</image:loc>
+      <image:title>אחוזת המשכן – נברשת ומבט אל הגלריה</image:title>
     </image:image>
   </url>
 </urlset>
