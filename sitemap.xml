@@ -2,28 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://shablonishay.github.io/HaMishkan/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://shablonishay.github.io/HaMishkan/assets/og-image.jpg</image:loc>
-      <image:title>אחוזת המשכן – הוילה בשעת ערב</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://shablonishay.github.io/HaMishkan/assets/pool.webp</image:loc>
-      <image:title>בריכת השחייה הענקית של אחוזת המשכן</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/01.webp</image:loc>
-      <image:title>אחוזת המשכן – הוילה בשעת ערב</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/02.webp</image:loc>
-      <image:title>אחוזת המשכן – החצר עם רדת החשכה</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/03.webp</image:loc>
-      <image:title>אחוזת המשכן – חזית האחוזה</image:title>
+      <image:title>אחוזת המשכן – הווילה בשעת ערב</image:title>
     </image:image>
     <image:image>
       <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/04.webp</image:loc>
@@ -38,10 +22,6 @@
       <image:title>אחוזת המשכן – הבריכה המגודרת והמקורה</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/07.webp</image:loc>
-      <image:title>אחוזת המשכן – הבריכה המקורה בלילה</image:title>
-    </image:image>
-    <image:image>
       <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/08.webp</image:loc>
       <image:title>אחוזת המשכן – מתחם הספא המחומם – ג׳קוזי</image:title>
     </image:image>
@@ -50,8 +30,16 @@
       <image:title>אחוזת המשכן – פינוק בג׳קוזי</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/10.webp</image:loc>
-      <image:title>אחוזת המשכן – רגע של פינוק</image:title>
+      <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/34.webp</image:loc>
+      <image:title>אחוזת המשכן – הסלון עם חלונות אל הנוף</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/35.webp</image:loc>
+      <image:title>אחוזת המשכן – מפינת האוכל אל הסלון</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/36.webp</image:loc>
+      <image:title>אחוזת המשכן – הסלון, הטלוויזיה ופינת האוכל</image:title>
     </image:image>
     <image:image>
       <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/11.webp</image:loc>
@@ -64,6 +52,14 @@
     <image:image>
       <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/15.webp</image:loc>
       <image:title>אחוזת המשכן – המטבח</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/37.webp</image:loc>
+      <image:title>אחוזת המשכן – המטבח והתקרה הגבוהה</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/38.webp</image:loc>
+      <image:title>אחוזת המשכן – נברשת ומבט אל הגלריה</image:title>
     </image:image>
     <image:image>
       <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/17.webp</image:loc>
@@ -110,44 +106,44 @@
       <image:title>אחוזת המשכן – פינות ישיבה מול הנוף</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/29.webp</image:loc>
-      <image:title>אחוזת המשכן – החצר</image:title>
-    </image:image>
-    <image:image>
       <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/30.webp</image:loc>
       <image:title>אחוזת המשכן – שולחן פינג־פונג</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/31.webp</image:loc>
-      <image:title>אחוזת המשכן – מגרש משחקים</image:title>
     </image:image>
     <image:image>
       <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/32.webp</image:loc>
       <image:title>אחוזת המשכן – טרמפולינה</image:title>
     </image:image>
     <image:image>
+      <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/31.webp</image:loc>
+      <image:title>אחוזת המשכן – מגרש משחקים</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/10.webp</image:loc>
+      <image:title>אחוזת המשכן – רגע של פינוק</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/33.webp</image:loc>
       <image:title>אחוזת המשכן – גן שעשועים סמוך</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/34.webp</image:loc>
-      <image:title>אחוזת המשכן – הסלון עם חלונות אל הנוף</image:title>
+      <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/01.webp</image:loc>
+      <image:title>אחוזת המשכן – הווילה בשעת ערב</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/35.webp</image:loc>
-      <image:title>אחוזת המשכן – מפינת האוכל אל הסלון</image:title>
+      <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/02.webp</image:loc>
+      <image:title>אחוזת המשכן – החצר עם רדת החשכה</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/36.webp</image:loc>
-      <image:title>אחוזת המשכן – הסלון, הטלוויזיה ופינת האוכל</image:title>
+      <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/03.webp</image:loc>
+      <image:title>אחוזת המשכן – חזית האחוזה</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/37.webp</image:loc>
-      <image:title>אחוזת המשכן – המטבח והתקרה הגבוהה</image:title>
+      <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/07.webp</image:loc>
+      <image:title>אחוזת המשכן – הבריכה המקורה בלילה</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/38.webp</image:loc>
-      <image:title>אחוזת המשכן – נברשת ומבט אל הגלריה</image:title>
+      <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/29.webp</image:loc>
+      <image:title>אחוזת המשכן – החצר</image:title>
     </image:image>
   </url>
 </urlset>

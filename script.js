@@ -2,19 +2,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     /* ===================== GALLERY ===================== */
-    // Fixed, curated order: exterior → pool → spa → interior → bedrooms → yard.
+    // Fixed, curated order (notes/design-report.md, "סדר מוצע לגלריה"):
+    // pool & spa → living room & kitchen → bedrooms → yard → "in the evening" last (night photos never open the gallery).
     // To add a photo: put NN.webp in assets/gallery and a 240px copy in assets/gallery/thumbs, then add a line here.
+    // Keep the <noscript> list in index.html and the image list in sitemap.xml in the same order.
     const PHOTOS = [
-        ['01', 'הוילה בשעת ערב'],
-        ['02', 'החצר עם רדת החשכה'],
-        ['03', 'חזית האחוזה'],
+        // pool & spa
         ['04', 'בריכת השחייה הענקית'],
         ['05', 'הבריכה – כניסה במדרגות'],
         ['06', 'הבריכה המגודרת והמקורה'],
-        ['07', 'הבריכה המקורה בלילה'],
         ['08', 'מתחם הספא המחומם – ג׳קוזי'],
         ['09', 'פינוק בג׳קוזי'],
-        ['10', 'רגע של פינוק'],
+        // interior
         ['34', 'הסלון עם חלונות אל הנוף'],
         ['35', 'מפינת האוכל אל הסלון'],
         ['36', 'הסלון, הטלוויזיה ופינת האוכל'],
@@ -22,24 +21,32 @@ document.addEventListener('DOMContentLoaded', () => {
         ['14', 'המטבח ופינת האוכל'],
         ['15', 'המטבח'],
         ['37', 'המטבח והתקרה הגבוהה'],
-        ['17', 'גרם המדרגות והגלריה'],
         ['38', 'נברשת ומבט אל הגלריה'],
+        ['17', 'גרם המדרגות והגלריה'],
+        // bedrooms
         ['19', 'חדר שינה'],
         ['20', 'חדר שינה עם מקלחת ושירותים צמודים'],
         ['21', 'חדר שינה'],
         ['22', 'חדר שינה'],
         ['23', 'חדר שינה'],
         ['24', 'חדר רחצה'],
+        // yard
         ['25', 'המטבח החיצוני והבר'],
         ['26', 'מרפסת הנוף'],
         ['27', 'הדק עם הנוף לגליל'],
         ['28', 'פינות ישיבה מול הנוף'],
-        ['29', 'החצר'],
         ['30', 'שולחן פינג־פונג'],
-        ['31', 'מגרש משחקים'],
         ['32', 'טרמפולינה'],
+        ['31', 'מגרש משחקים'],
+        ['10', 'רגע של פינוק'],
         ['33', 'גן שעשועים סמוך'],
-    ].map(([n, alt]) => ({ src: `assets/gallery/${n}.webp`, thumb: `assets/gallery/thumbs/${n}.webp`, alt }));
+        // evening
+        ['01', 'הווילה בשעת ערב'],
+        ['02', 'החצר עם רדת החשכה'],
+        ['03', 'חזית האחוזה'],
+        ['07', 'הבריכה המקורה בלילה'],
+        ['29', 'החצר'],
+    ].map(([n, alt]) => ({ n, src: `assets/gallery/${n}.webp`, thumb: `assets/gallery/thumbs/${n}.webp`, alt }));
 
     const track = document.getElementById('carouselTrack');
     const trackWrap = track.parentElement;
@@ -170,16 +177,21 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    /* ===================== POOL BUTTON ===================== */
-    const poolBtn = document.querySelector('.pool-peek-wrap');
-    if (poolBtn) poolBtn.addEventListener('click', () => {
-        document.querySelector('.pool-spotlight').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+    /* ===================== ROOM CARDS → LIGHTBOX ===================== */
+    // Each card has data-group="34,35,36,11" (photo numbers). For now the button opens the full
+    // lightbox at the card's first photo; stage 5b makes the lightbox show only the card's group.
+    document.querySelectorAll('.card-photos[data-group]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const first = btn.dataset.group.split(',')[0].trim();
+            const i = PHOTOS.findIndex(p => p.n === first);
+            if (i >= 0) openLightbox(i);
+        });
     });
 
     /* ===================== STICKY CONTACT BAR ===================== */
     const sticky = document.getElementById('stickyContact');
     const heroButtons = document.querySelector('.hero-buttons');
-    const footerCta = document.querySelector('.cta-footer');
+    const footerCta = document.getElementById('availForm').closest('section');
     let heroOut = false, footerIn = false;
     const updateSticky = () => sticky.classList.toggle('show', heroOut && !footerIn);
     new IntersectionObserver(([e]) => { heroOut = !e.isIntersecting; updateSticky(); }).observe(heroButtons);
