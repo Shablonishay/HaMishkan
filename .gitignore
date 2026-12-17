@@ -1,2 +1,8 @@
 .claude/
 .venv/
+
+# working files for the site overhaul: kept local, not published (this repo is the live site)
+research/
+notes/
+docs/
+__pycache__/
