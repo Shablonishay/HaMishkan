@@ -286,6 +286,23 @@ document.addEventListener('DOMContentLoaded', () => {
         window.location.href = url;
     });
 
+    /* ===================== TOP BAR (visual only) ===================== */
+    // A soft shadow once the page has scrolled, and the nav link of the section in view marked as active.
+    const topbar = document.querySelector('.topbar');
+    const onScroll = () => topbar.classList.toggle('scrolled', window.scrollY > 4);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    const navLinks = [...document.querySelectorAll('.topbar-nav a[href^="#"]')];
+    if ('IntersectionObserver' in window) {
+        const spy = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                navLinks.forEach(a => a.classList.toggle('is-active', !!entry.target.id && a.getAttribute('href') === '#' + entry.target.id));
+            });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        document.querySelectorAll('main > section').forEach(s => spy.observe(s)); // sections without a link clear the mark
+    }
+
     /* ===================== REVEAL ON SCROLL ===================== */
     const revealEls = document.querySelectorAll('.reveal');
     if (reduceMotion || !('IntersectionObserver' in window)) {

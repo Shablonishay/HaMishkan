@@ -27,7 +27,7 @@ assets/
 ## טכנולוגיות
 
 - **HTML5 / CSS3 / JavaScript** — ללא frameworks, ללא build tools
-- **גופנים:** Frank Ruhl Libre + Heebo מ-Google Fonts
+- **גופנים:** Bellefair (כותרות) + Assistant (טקסט), woff2 מקומיים ב־`assets/fonts/` (רישיון OFL)
 - **פריסה:** GitHub Pages (סטטי, ללא שרת)
 
 ---
