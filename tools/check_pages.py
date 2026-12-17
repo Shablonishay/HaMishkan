@@ -3,7 +3,7 @@
     python tools/check_pages.py
 
 index.html: a title, a meta description under 170 characters, the right canonical, one <h1>,
-JSON-LD that parses, local files that exist, the phone number of record on every tel:/wa.me link,
+JSON-LD that parses (and a FAQPage that matches the on-page FAQ), local files that exist, the phone number of record on every tel:/wa.me link,
 no "וואטסאפ"/"ווטסאפ" spelling where the word stands alone, and every gallery photo in script.js on disk.
 """
 import json, os, re, sys
@@ -35,11 +35,18 @@ if not canon or canon.group(1) != SITE:
     bad(f'canonical should be {SITE}')
 if len(re.findall(r'<h1[\s>]', html)) != 1:
     bad('needs exactly one <h1>')
+page_faq = re.findall(r'<summary>(.*?)</summary>\s*<p>(.*?)</p>', html, re.S)
 for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
     try:
-        json.loads(block)
+        data = json.loads(block)
     except ValueError as e:
         bad(f'JSON-LD does not parse: {e}')
+        continue
+    for node in data.get('@graph', [data]):
+        if node.get('@type') == 'FAQPage':
+            schema_faq = [(q['name'], q['acceptedAnswer']['text']) for q in node['mainEntity']]
+            if schema_faq != page_faq:
+                bad('FAQPage in the schema does not match the questions and answers on the page, word for word and in order')
 
 for url in re.findall(r'(?:src|href|srcset)="([^"#:]+?)(?:\?[^"]*)?"', html):
     for part in url.split(','):
