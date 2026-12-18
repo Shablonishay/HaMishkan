@@ -180,9 +180,9 @@ figcaption { font-size: var(--fs-caption); line-height: 1.5; color: var(--gray);
 @media (min-width: 1000px) { .topbar-nav { display: flex; } }
 
 /* ===== 1. HERO =====
-   The photo is cropped by CSS only. The two object-positions are for photo 05 (water and steps fill the
-   frame, the sign is cut off at the top); if the hero photo changes (e.g. to 04), only these two change. */
-.hero { --hero-pos-m: 50% 70%; --hero-pos-d: 50% 60%; position: relative; background: var(--bg); }
+   The photo is cropped by CSS only. The two object-positions are for photo 04 (chosen 18.12.2026: untouched
+   900px source; 05 is only 600px). If the hero photo changes, only these two change. */
+.hero { --hero-pos-m: 50% 50%; --hero-pos-d: 50% 50%; position: relative; background: var(--bg); }
 .hero-img { width: 100%; height: 300px; object-fit: cover; object-position: var(--hero-pos-m); }
 .hero-panel { padding: var(--s-5) var(--gutter) var(--s-6); background: var(--bg); }
 .hero-title { font-size: var(--fs-h1); line-height: 1.05; margin-top: 2px; }
