@@ -20,7 +20,7 @@ SITE_FILES = ['index.html', 'style.css', 'script.js', 'favicon.png', 'favicon-64
 
 
 def run(*args):
-    return subprocess.run(args, cwd=ROOT, check=True, capture_output=True, text=True).stdout.strip()
+    return subprocess.run(args, cwd=ROOT, check=True, capture_output=True, text=True, encoding='utf-8').stdout.strip()
 
 
 def stamp(name):
