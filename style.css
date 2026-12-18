@@ -134,7 +134,7 @@ p { text-wrap: pretty; }
 }
 .section-head { margin-bottom: 28px; max-width: 62ch; }
 .lead { margin-top: var(--s-3); color: var(--gray); font-size: var(--fs-lead); line-height: 1.65; max-width: 56ch; text-wrap: balance; }
-figcaption { font-size: var(--fs-caption); line-height: 1.5; color: var(--gray); margin-top: var(--s-2); }
+figcaption { font-size: var(--fs-caption); line-height: 1.5; color: var(--gray); margin-top: var(--s-2); text-wrap: balance; }
 .villa figcaption, .yard figcaption, .reviews figcaption, .avail figcaption { font-size: var(--fs-small); } /* gray on stone: 15px and up only */
 
 /* Text link (tertiary): brass-ink, oak underline 4px below */
@@ -320,6 +320,8 @@ figcaption { font-size: var(--fs-caption); line-height: 1.5; color: var(--gray);
 .thumb.active { opacity: 1; border-bottom-color: var(--ink); }
 .gallery-noscript { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-top: var(--s-4); }
 .gallery-noscript img { width: 100%; height: auto; border-radius: var(--r-sm); }
+/* Without JS the carousel stays empty and the "לתמונות" buttons do nothing: hide them, the <noscript> grid shows every photo */
+html:not(.js) .carousel-track-wrap, html:not(.js) .carousel-thumbs, html:not(.js) .card-photos { display: none; }
 @media (min-width: 640px) { #gallery { --slide-h: 420px; } .carousel-btn.prev { right: 16px; } .carousel-btn.next { left: 16px; } }
 @media (min-width: 1000px) { #gallery { --slide-h: 560px; } .thumb { width: 104px; } .thumb img { height: 68px; } }
 

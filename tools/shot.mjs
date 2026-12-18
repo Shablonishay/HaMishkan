@@ -4,9 +4,14 @@
 // the browser over the DevTools protocol and emulates the viewport instead.
 //
 // Usage: node tools/shot.mjs --out shot.png [--width 390] [--height 844]
-//          [--url http://localhost:8766/] [--scroll "#map"] [--full] [--wait 1500] [--screens 4]
+//          [--url http://localhost:8766/] [--scroll "#map"] [--full] [--wait 1500] [--screens 4] [--reduce-motion]
 //   --scroll  CSS selector to scroll to the top of the view before the shot
 //   --full    the whole page height instead of one screen
+//   --reduce-motion  emulate prefers-reduced-motion: reduce (no smooth scroll, no fades), so --scroll
+//             and --screens land where they should
+// It also prints innerWidth, documentElement.clientWidth and scrollWidth: horizontal overflow is
+// scrollWidth > clientWidth, and innerWidth > clientWidth means the layout viewport itself grew
+// (a wide element can push all three up together, so checking scrollWidth - innerWidth alone misses it).
 // Needs the local server (preview "hamishkan", port 8766; port 8765 is בוסתן הנחל) and Edge or Chrome.
 
 import { spawn } from 'node:child_process';
@@ -15,14 +20,15 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 
 const args = process.argv.slice(2);
-const opt = { width: 390, height: 844, url: 'http://localhost:8766/', wait: 1500, full: false, scroll: null, out: null, screens: 1 };
+const opt = { width: 390, height: 844, url: 'http://localhost:8766/', wait: 1500, full: false, scroll: null, out: null, screens: 1, reduceMotion: false };
 for (let i = 0; i < args.length; i++) {
   const a = args[i];
   if (a === '--full') opt.full = true;
+  else if (a === '--reduce-motion') opt.reduceMotion = true;
   else if (a.startsWith('--') && a.slice(2) in opt) opt[a.slice(2)] = args[++i];
   else { console.error(`shot: unknown argument ${a}`); process.exit(1); }
 }
-if (!opt.out) { console.error('usage: node tools/shot.mjs --out shot.png [--width 390] [--height 844] [--url URL] [--scroll SELECTOR] [--full] [--wait MS]'); process.exit(1); }
+if (!opt.out) { console.error('usage: node tools/shot.mjs --out shot.png [--width 390] [--height 844] [--url URL] [--scroll SELECTOR] [--full] [--wait MS] [--screens N] [--reduce-motion]'); process.exit(1); }
 const width = Number(opt.width), height = Number(opt.height), wait = Number(opt.wait);
 
 const browsers = [
@@ -65,6 +71,7 @@ try {
   await send('Page.enable');
   await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 768 });
   if (width < 768) await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
+  if (opt.reduceMotion) await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
   const loaded = once('Page.loadEventFired');
   await send('Page.navigate', { url: opt.url });
   await Promise.race([loaded, sleep(20000)]);
@@ -77,7 +84,7 @@ try {
   }
   const out = resolve(opt.out);
   mkdirSync(dirname(out), { recursive: true });
-  const overflow = await send('Runtime.evaluate', { expression: 'document.documentElement.scrollWidth - innerWidth', returnByValue: true });
+  const widths = (await send('Runtime.evaluate', { expression: 'JSON.stringify({inner: innerWidth, client: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth})', returnByValue: true })).result.value;
   const screens = Number(opt.screens) || 1;
   if (opt.full) {
     const m = await send('Page.getLayoutMetrics');
@@ -95,7 +102,11 @@ try {
       console.log(`wrote ${file} at ${width}x${height}`);
     }
   }
-  console.log(`horizontal overflow ${overflow.result.value}px`);
+  const w = JSON.parse(widths);
+  const ok = w.inner === width && w.client === width && w.scroll === width;
+  console.log(`widths: viewport ${width}, innerWidth ${w.inner}, clientWidth ${w.client}, scrollWidth ${w.scroll}` +
+    (ok ? ' (no horizontal overflow)' : `  ✗ horizontal overflow ${Math.max(w.scroll, w.inner) - width}px`));
+  if (!ok) process.exitCode = 2;
   ws.close();
 } catch (e) {
   console.error(`shot: ${e.message}`);

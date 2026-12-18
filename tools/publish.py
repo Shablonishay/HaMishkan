@@ -15,7 +15,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://shablonishay.github.io/HaMishkan/'
 INDEXNOW_KEY = '83dc276416e7ab23b5873fa106a41ab4'
-SITE_FILES = ['index.html', 'style.css', 'script.js', 'favicon.png', 'robots.txt', 'sitemap.xml', 'llms.txt',
+SITE_FILES = ['index.html', 'style.css', 'script.js', 'favicon.png', 'favicon-64.png', 'apple-touch-icon.png', 'robots.txt', 'sitemap.xml', 'llms.txt',
               'README.md', 'assets', 'tools', '.gitignore', INDEXNOW_KEY + '.txt', 'googlef2f50859eddcb860.html']
 
 
