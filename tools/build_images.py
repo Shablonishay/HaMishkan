@@ -67,7 +67,7 @@ SOURCES = {
     '38': ('disk:' + NEW + '17.38.58.jpeg', (0, 53, 1600, 1120)),
 }
 # Share image: photo 34's source, cut to 1200:630 around the same centre, then 1200x630.
-OG = ('disk:' + NEW + '17.38.59 (2).jpeg', (0, 180, 1600, 1020))
+OG = ('git:assets/hero.jpeg', (0, 16, 1600, 856))  # villa front at dusk (user, 20.12.2026: the share preview shows the front)
 
 STEPS = (480, 900)
 MAX_W = 1400
