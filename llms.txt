@@ -19,6 +19,8 @@
 
 ## קישורים
 - אתר רשמי: https://shablonishay.github.io/HaMishkan/
+- וילה לאירועים: https://shablonishay.github.io/HaMishkan/events/
+- וילה לקבוצות ומשפחות: https://shablonishay.github.io/HaMishkan/groups/
 - גלריה (34 תמונות): https://shablonishay.github.io/HaMishkan/#gallery
 - מיקום ושאלות נפוצות: https://shablonishay.github.io/HaMishkan/#info
 - בדיקת זמינות (נפתחת כהודעת וטסאפ): https://shablonishay.github.io/HaMishkan/#availability

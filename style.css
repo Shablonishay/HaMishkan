@@ -138,11 +138,11 @@ figcaption { font-size: var(--fs-caption); line-height: 1.5; color: var(--gray);
 .villa figcaption, .yard figcaption, .reviews figcaption, .avail figcaption { font-size: var(--fs-small); } /* gray on stone: 15px and up only */
 
 /* Text link (tertiary): brass-ink, oak underline 4px below */
-.hero-phone a, .hero-reviews a, .avail-alt a, .avail-done a, .site-footer a {
+.hero-phone a, .hero-reviews a, .avail-alt a, .avail-done a, .page-link a, .site-footer a {
   color: var(--brass-ink); text-decoration: underline; text-decoration-color: var(--oak);
   text-decoration-thickness: 1px; text-underline-offset: 4px;
 }
-.hero-phone a:hover, .hero-reviews a:hover, .avail-alt a:hover, .avail-done a:hover, .site-footer a:hover { color: var(--ink); text-decoration-color: var(--brass); }
+.hero-phone a:hover, .hero-reviews a:hover, .avail-alt a:hover, .avail-done a:hover, .page-link a:hover, .site-footer a:hover { color: var(--ink); text-decoration-color: var(--brass); }
 
 /* ===== BUTTONS =====
    primary: ink pill, one per screen ("בדיקת זמינות" in the hero panel and in the form)
@@ -431,6 +431,9 @@ body.no-scroll { overflow: hidden; }
 
 /* ===== 10. FOOTER ===== */
 .site-footer { padding: var(--s-3) var(--pad-x); font-size: var(--fs-caption); color: var(--gray); background: var(--bg); border-top: var(--hairline); text-align: center; }
+.site-footer p + p { margin-top: -10px; }
+.page-link { margin-top: var(--s-3); }
+.page-link a { display: inline-block; padding-block: 10px; }
 .site-footer a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
 @media (min-width: 900px) { .site-footer { text-align: start; } }
 @media (max-width: 899px) { .site-footer { padding-bottom: 80px; } }
@@ -458,7 +461,7 @@ body.no-scroll { overflow: hidden; }
   .js .reveal { opacity: 0; transform: translateY(var(--rise)); transition: opacity var(--t-base) var(--ease), transform var(--t-base) var(--ease); }
   .js .reveal.visible { opacity: 1; transform: none; }
   .btn, .avail-submit, .chip, .chip::after, .card, .nav-btn, .topbar-nav a, .carousel-btn, .carousel-expand, .thumb, .lb-close, .lb-btn,
-  .hero-phone a, .hero-reviews a, .avail-alt a, .avail-done a, .site-footer a {
+  .hero-phone a, .hero-reviews a, .avail-alt a, .avail-done a, .page-link a, .site-footer a {
     transition: color var(--t-fast) ease, background-color var(--t-fast) ease, border-color var(--t-fast) ease, text-decoration-color var(--t-fast) ease, opacity var(--t-fast) ease;
   }
   .carousel-track { transition: transform 300ms var(--ease); }

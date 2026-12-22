@@ -2,12 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://shablonishay.github.io/HaMishkan/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://shablonishay.github.io/HaMishkan/assets/og-image.jpg</image:loc>
-      <image:title>אחוזת המשכן – הסלון עם חלונות אל הנוף</image:title>
+      <image:title>אחוזת המשכן – חזית הווילה בשעת ערב</image:title>
     </image:image>
     <image:image>
       <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/04.webp</image:loc>
@@ -144,6 +144,26 @@
     <image:image>
       <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/29.webp</image:loc>
       <image:title>אחוזת המשכן – החצר</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://shablonishay.github.io/HaMishkan/events/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/26.webp</image:loc>
+      <image:title>אחוזת המשכן – מרפסת הנוף</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://shablonishay.github.io/HaMishkan/groups/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://shablonishay.github.io/HaMishkan/assets/gallery/34.webp</image:loc>
+      <image:title>אחוזת המשכן – הסלון עם חלונות אל הנוף</image:title>
     </image:image>
   </url>
 </urlset>

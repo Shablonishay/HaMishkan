@@ -16,7 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://shablonishay.github.io/HaMishkan/'
 INDEXNOW_KEY = '83dc276416e7ab23b5873fa106a41ab4'
 SITE_FILES = ['index.html', 'style.css', 'script.js', 'favicon.png', 'favicon-64.png', 'apple-touch-icon.png', 'robots.txt', 'sitemap.xml', 'llms.txt',
-              'README.md', 'assets', 'tools', '.gitignore', INDEXNOW_KEY + '.txt', 'googlef2f50859eddcb860.html']
+              'README.md', 'events', 'groups', 'assets', 'tools', '.gitignore', INDEXNOW_KEY + '.txt', 'googlef2f50859eddcb860.html']
 
 
 def run(*args):
@@ -32,20 +32,24 @@ def main():
     msg = sys.argv[1] if len(sys.argv) > 1 else 'עדכון האתר'
     if subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'check_pages.py')]).returncode:
         sys.exit('check_pages failed: nothing was published')
-    page = os.path.join(ROOT, 'index.html')
-    html = open(page, encoding='utf-8').read()
-    for name, attr in (('style.css', 'href'), ('script.js', 'src')):
-        html, n = re.subn(rf'{attr}="{re.escape(name)}(\?v=[^"]*)?"', f'{attr}="{name}?v={stamp(name)}"', html)
-        assert n == 1, (name, n)
-    open(page, 'w', encoding='utf-8', newline='').write(html)
+    for page, names in (('index.html', ('style.css', 'script.js')),
+                        ('events/index.html', ('style.css', 'assets/pages.css')), ('groups/index.html', ('style.css', 'assets/pages.css'))):
+        path = os.path.join(ROOT, page)
+        html = open(path, encoding='utf-8', newline='').read()
+        up = '../' * page.count('/')
+        for name in names:
+            attr = 'src' if name.endswith('.js') else 'href'
+            html, n = re.subn(rf'{attr}="{re.escape(up + name)}(\?v=[^"]*)?"', f'{attr}="{up}{name}?v={stamp(name)}"', html)
+            assert n == 1, (page, name, n)
+        open(path, 'w', encoding='utf-8', newline='').write(html)
     run('git', 'add', '-A', '--', *[f for f in SITE_FILES if os.path.exists(os.path.join(ROOT, f))])
     if not run('git', 'diff', '--cached', '--name-only'):
         print('nothing changed')
         return
-    run('git', 'commit', '-q', '-m', msg + '\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>')
+    run('git', 'commit', '-q', '-m', msg + '\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>')
     run('git', 'push', '-q', 'origin', 'main')
     print('pushed:', run('git', 'log', '--oneline', '-1'))
-    want = f'script.js?v={stamp("script.js")}'
+    want = f'style.css?v={stamp("style.css")}'
     for _ in range(30):
         time.sleep(10)
         try:
@@ -58,7 +62,7 @@ def main():
     else:
         sys.exit('pushed, but the live site did not update within 5 minutes; check GitHub Pages')
     body = json.dumps({'host': 'shablonishay.github.io', 'key': INDEXNOW_KEY,
-                       'keyLocation': f'{SITE}{INDEXNOW_KEY}.txt', 'urlList': [SITE]}).encode()
+                       'keyLocation': f'{SITE}{INDEXNOW_KEY}.txt', 'urlList': [SITE, SITE + 'events/', SITE + 'groups/']}).encode()
     req = urllib.request.Request('https://api.indexnow.org/indexnow', body, {'Content-Type': 'application/json; charset=utf-8'})
     with urllib.request.urlopen(req, timeout=30) as r:
         print('IndexNow:', r.status)

@@ -1,0 +1,86 @@
+/* =====================================================================
+   עמודי כוונה (events/, groups/, shabbat/), שלב 7. נטען אחרי style.css.
+   משתמש באותם טוקנים ורכיבים (topbar, hero-panel, btn, facts, chips, faq, sticky-contact).
+   כאן רק מה שאין בעמוד הבית: פירורי לחם, פס פתיחה נמוך יותר, סקציות תוכן, ציטוטים, הערת טיוטה.
+   ===================================================================== */
+
+/* ===== BREADCRUMB ===== */
+.crumbs { padding: 2px var(--pad-x) 0; background: var(--bg); font-size: var(--fs-caption); color: var(--gray); }
+.crumbs ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; }
+.crumbs li { display: inline-flex; align-items: center; gap: 8px; }
+.crumbs li + li::before { content: '›'; content: '›' / ''; color: var(--brass); }
+.crumbs a, .crumbs [aria-current] { display: inline-block; padding-block: 12px; }
+.crumbs a { color: var(--brass-ink); text-decoration: underline; text-decoration-color: var(--oak); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.crumbs a:hover { color: var(--ink); }
+
+/* ===== HERO STRIP (lower than the home page: the page is about one topic) ===== */
+.page-hero { position: relative; background: var(--bg); }
+.page-hero-img { width: 100%; height: 260px; object-fit: cover; }
+.page-hero .hero-title { font-size: clamp(40px, 33px + 1.9vw, 58px); line-height: 1.08; }
+.page-hero .hero-reviews { margin-top: -6px; }
+@media (min-width: 900px) {
+  .page-hero-img { height: min(calc(80svh - var(--header-h)), 640px); min-height: 500px; }
+}
+
+/* ===== CONTENT SECTIONS: --bg / --stone, like the home page ===== */
+.pg-section { padding: var(--section-y) 0; background: var(--bg); }
+.pg-section.alt { background: var(--stone); }
+.pg-section.ruled { border-top: var(--hairline); }
+.pg-section .section-head { margin-bottom: var(--s-5); }
+.pg-copy > p { margin-bottom: var(--s-3); max-width: 52ch; }
+.pg-copy > p:last-child { margin-bottom: 0; }
+.pg-split { display: grid; gap: var(--s-5); }
+.pg-photo img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-sm); }
+.alt figcaption { font-size: var(--fs-small); } /* gray on stone: 15px and up only */
+.pg-section .facts { margin-top: var(--s-6); }
+.pg-section .facts + .pg-split { margin-top: var(--s-6); }
+.pg-section .media-pair { margin-top: 0; }
+.alt .feature-list li { border-color: var(--line); }
+.pg-link { display: inline-block; padding-block: 10px; color: var(--brass-ink); text-decoration: underline; text-decoration-color: var(--oak); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.pg-link:hover { color: var(--ink); text-decoration-color: var(--brass); }
+@media (min-width: 900px) {
+  .pg-split { grid-template-columns: 1fr 1fr; gap: var(--s-7); align-items: center; }
+  .pg-split.photo-first > figure { order: -1; }
+  .pg-split.top { align-items: start; }
+}
+
+/* Event types: the same pill as the home chips, but plain text (not links) */
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--s-5); }
+.tags li {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px;
+  border-radius: var(--r-pill); background: var(--white); border: 1px solid var(--stone);
+  font-size: var(--fs-small); line-height: 1.3; color: var(--ink);
+}
+
+/* ===== GUEST QUOTES (exact words, first name + initial, link to Google) ===== */
+.quotes { display: grid; gap: 0; }
+.quote { padding: var(--s-5) 0; border-top: 1px solid var(--line); }
+.quote:first-child { border-top: 0; padding-top: 0; }
+.quote blockquote p { font-size: var(--fs-lead); line-height: 1.75; color: var(--ink); max-width: 52ch; }
+.quote figcaption { margin-top: var(--s-3); font-size: var(--fs-small); color: var(--gray); }
+.quote figcaption::before { content: '—'; content: '—' / ''; margin-inline-end: 8px; color: var(--brass); }
+.quote figcaption a, .quotes-more a { color: var(--brass-ink); text-decoration: underline; text-decoration-color: var(--oak); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.quote figcaption a { display: inline-block; padding-block: 10px; }
+.quotes-more { margin-top: var(--s-4); font-size: var(--fs-small); }
+.quotes-more a { display: inline-block; padding-block: 10px; }
+.pg-section:not(.alt) .quote { border-color: var(--stone); }
+@media (min-width: 900px) {
+  .quotes.two { grid-template-columns: 1fr 1fr; }
+  .quotes.two .quote { border-top: 0; padding: 0; }
+  .quotes.two .quote:first-child { padding-inline-end: var(--s-7); }
+  .quotes.two .quote + .quote { padding-inline-start: var(--s-7); border-inline-start: 1px solid var(--line); }
+}
+
+/* ===== FAQ (reuses .faq from style.css; the heading is an h2 here) ===== */
+.pg-section .faq { margin-top: 0; }
+.faq h2 { margin-bottom: var(--s-3); column-span: all; }
+
+/* ===== CLOSING CTA ===== */
+.pg-cta { background: var(--stone); padding: var(--section-y) var(--pad-x); }
+.pg-cta > p { color: var(--gray); font-size: var(--fs-lead); line-height: 1.65; margin-top: var(--s-3); max-width: 46ch; }
+.pg-cta .hero-buttons { max-width: 440px; }
+.pg-cta .hero-phone a { color: var(--brass-ink); text-decoration: underline; text-decoration-color: var(--oak); text-underline-offset: 4px; display: inline-block; padding-block: 10px; }
+
+/* ===== MORE ON THE SITE ===== */
+.pg-more { padding: var(--s-7) 0; background: var(--bg); }
+.pg-more .eyebrow { margin-bottom: var(--s-3); }
